@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <title>GPU Heat Distribution Simulator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  </head>
+
+  <body>
+    <!-- WELCOME MODAL -->
+    <div id="welcomeModal" class="modal-overlay">
+      <div class="modal-box">
+        <h1>🎮 Welcome 🎮</h1>
+        <p>Welcome to the <strong>GPU Heat Distribution Simulator</strong>.</p>
+        <p>
+          This simulator estimates GPU core temperatures using Gaussian
+          Elimination.
+        </p>
+        <button onclick="startApp()">Get Started</button>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>🎮 GPU Heat Distribution Simulator 🎮</h1>
+      <p>Estimate internal GPU core temperatures using Gaussian Elimination.</p>
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+      <div class="info-card">
+        <h2>About</h2>
+        <p>
+          This application simulates temperature distribution inside a graphics
+          processing unit (GPU) using Gaussian Elimination.
+        </p>
+
+        <p>
+          The temperatures around the GPU act as boundary conditions and are
+          used to estimate temperatures at four internal processing cores.
+        </p>
+      </div>
+    </div>
+
+    <div class="info2">
+      <div class="info-card2">
+        <h2>GPU Cooling Model</h2>
+        <p>
+          Top, bottom, left, right values affect internal core heat
+          distribution.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="container">
+      <div class="main-content">
+        <!-- DIAGRAM -->
+        <div class="diagram">
+          <div class="top-values">
+            <span id="topDisplay1">20°</span>
+            <span id="topDisplay2">20°</span>
+          </div>
+
+          <div class="grid">
+            <div class="side" id="leftDisplay1">10°</div>
+            <div class="node">Core 1</div>
+            <div class="node">Core 2</div>
+            <div class="side" id="rightDisplay1">40°</div>
+
+            <div class="side" id="leftDisplay2">10°</div>
+            <div class="node">Core 4</div>
+            <div class="node">Core 3</div>
+            <div class="side" id="rightDisplay2">40°</div>
+          </div>
+
+          <div class="bottom-values">
+            <span id="bottomDisplay1">30°</span>
+            <span id="bottomDisplay2">30°</span>
+          </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="input-section">
+          <h2>Cooling Conditions</h2>
+
+          <label>Top Zone</label>
+          <input type="number" id="top" value="20" />
+
+          <label>Bottom Zone</label>
+          <input type="number" id="bottom" value="30" />
+
+          <label>Left Zone</label>
+          <input type="number" id="left" value="10" />
+
+          <label>Right Zone</label>
+          <input type="number" id="right" value="40" />
+
+          <button onclick="calculate()">Run Simulation</button>
+          <button onclick="resetFields()">Reset</button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results">
+        <h2>GPU Core Analysis</h2>
+
+        <div class="results-container">
+          <div class="result-card">
+            <h3>Core 1</h3>
+            <p id="t1Result">--</p>
+            <small id="t1Status">Waiting...</small>
+          </div>
+
+          <div class="result-card">
+            <h3>Core 2</h3>
+            <p id="t2Result">--</p>
+            <small id="t2Status">Waiting...</small>
+          </div>
+
+          <div class="result-card">
+            <h3>Core 3</h3>
+            <p id="t3Result">--</p>
+            <small id="t3Status">Waiting...</small>
+          </div>
+
+          <div class="result-card">
+            <h3>Core 4</h3>
+            <p id="t4Result">--</p>
+            <small id="t4Status">Waiting...</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 GPU Heat Distribution Simulator</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

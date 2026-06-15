@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  background: black;
+  color: white;
+  padding: 20px;
+}
+
+.info {
+  width: 95%;
+  max-width: 1200px;
+  margin: 30px auto;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.info2 {
+  width: 95%;
+  max-width: 1200px;
+  margin: 30px auto;
+  margin-top: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+/* CONTAINER */
+.container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 30px auto;
+  margin-top: 0;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* LAYOUT */
+.main-content {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* DIAGRAM */
+.diagram {
+  text-align: center;
+  flex: 1;
+}
+
+.top-values,
+.bottom-values {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.top-values span,
+.bottom-values span {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: #eee;
+
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(2, 80px);
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.node {
+  background: #e24800;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.side {
+  background: #eee;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* INPUT */
+.input-section {
+  flex: 1;
+  margin-top: 30px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #333;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* RESULTS */
+.results-container {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.result-card {
+  flex: 1;
+  background: #f4f4f4;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  animation: popup 0.4s ease;
+}
+
+.modal-box h1 {
+  margin-top: 0;
+}
+
+.modal-box p {
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+.modal-box button {
+  width: 100%;
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #333;
+  color: white;
+  margin-top: auto;
+}
+
+.result-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.result-card small {
+  font-size: 0.9rem;
+}
